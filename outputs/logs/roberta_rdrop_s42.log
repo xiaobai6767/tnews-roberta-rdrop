@@ -1,7 +1,9 @@
 [roberta_rdrop_s42] device=cuda model=hfl-chinese-roberta-wwm-ext seed=42 epochs=3
 tokenizer: BertTokenizer | sizes 43508 4835 10000
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 33937.81it/s]
-[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: C:\Users\24043\Documents\deepseek-harness\default-workspace\tnews-roberta-rdrop\.models\hfl-chinese-roberta-wwm-ext
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 33937.81it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: .\.models\hfl-chinese-roberta-wwm-ext
 Key                                        | Status     | 
 -------------------------------------------+------------+-
 cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 

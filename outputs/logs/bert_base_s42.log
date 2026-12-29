@@ -1,7 +1,11 @@
 [bert_base_s42] device=cuda model=bert-base-chinese seed=42 epochs=3
 tokenizer: BertTokenizer | sizes 43508 4835 10000
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:   8%|▊         | 16/199 [00:00<00:01, 155.08it/s]Loading weights:  16%|█▌        | 32/199 [00:00<00:01, 151.65it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 927.87it/s]
-[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: C:\Users\24043\Documents\deepseek-harness\default-workspace\tnews-roberta-rdrop\.models\bert-base-chinese
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights:   8%|▊         | 16/199 [00:00<00:01, 155.08it/s]
+Loading weights:  16%|█▌        | 32/199 [00:00<00:01, 151.65it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 927.87it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: .\.models\bert-base-chinese
 Key                                        | Status     | 
 -------------------------------------------+------------+-
 cls.predictions.transform.dense.bias       | UNEXPECTED | 
