@@ -142,7 +142,13 @@ python -m pytest -q
 python -m src.train --exp roberta_rdrop_classweight --seed 2025 --run-name roberta_rdrop_classweight_s2025 --export-dir outputs/final_model --save-state
 ```
 
-训练脚本会按 dev Macro-F1 保存最佳 epoch、在测试集评估一次，并把模型与 tokenizer 导出到 `outputs/final_model/`。模型权重约 400 MB，因 GitHub 单文件限制不提交进 Git；**如果仓库 Release 提供了 `final_model.zip`，下载并解压到 `outputs/final_model/` 即可跳过训练**。
+训练脚本会按 dev Macro-F1 保存最佳 epoch、在测试集评估一次，并把模型与 tokenizer 导出到 `outputs/final_model/`。模型权重约 400 MB，因 GitHub 单文件限制不提交进 Git；**已随仓库发布为 [Release v1.0.0](https://github.com/xiaobai6767/tnews-roberta-rdrop/releases/tag/v1.0.0)**，可以跳过训练直接下载：
+
+```powershell
+python scripts/download_final_model.py
+# 若直连 GitHub 较慢：python scripts/download_final_model.py --mirror
+# 也可以从 Release 页面手动下载 final_model.zip，解压到 outputs/ 后得到 outputs/final_model/
+```
 
 ### 4.4 启动 Web 演示
 
@@ -188,6 +194,7 @@ tnews-roberta-rdrop/
 ├─ scripts/
 │  ├─ download_data.py       TNEWS 快照下载与 SHA-256 校验
 │  ├─ download_models.py     BERT/RoBERTa 下载（ModelScope，断点续传）
+│  ├─ download_final_model.py 从 Release 下载最终模型
 │  ├─ prepare_data.py        执行清洗/划分并生成 data_stats.json
 │  ├─ run_eda.py             EDA 图与数据卡
 │  ├─ train_tfidf.py         TF-IDF + LinearSVC 基线
