@@ -1,0 +1,116 @@
+{
+  "source": "CLUE/clue tnews (official parquet)",
+  "split_policy": "official train -> cleaned 90/10 stratified train/dev; official labelled validation kept as test; official test labels are -1 and unused for scoring",
+  "seed": 42,
+  "raw_counts": {
+    "train": 53360,
+    "validation": 10000,
+    "test": 10000
+  },
+  "cleaning": {
+    "train_conflict_sentences": 548,
+    "train_conflict_rows": 1717,
+    "train_exact_duplicate_rows_removed": 2466,
+    "train_eval_overlap_rows_removed": 834,
+    "train_clean_rows_before_split": 48343
+  },
+  "final_counts": {
+    "train": 43508,
+    "dev": 4835,
+    "test": 10000
+  },
+  "label_counts": {
+    "train": {
+      "0": 996,
+      "1": 2893,
+      "2": 4317,
+      "3": 3323,
+      "4": 4370,
+      "5": 1670,
+      "6": 3532,
+      "7": 2858,
+      "8": 4744,
+      "9": 2808,
+      "10": 2775,
+      "11": 3727,
+      "12": 212,
+      "13": 2458,
+      "14": 2825
+    },
+    "dev": {
+      "0": 111,
+      "1": 322,
+      "2": 480,
+      "3": 369,
+      "4": 486,
+      "5": 185,
+      "6": 392,
+      "7": 318,
+      "8": 527,
+      "9": 312,
+      "10": 308,
+      "11": 414,
+      "12": 24,
+      "13": 273,
+      "14": 314
+    },
+    "test": {
+      "0": 215,
+      "1": 736,
+      "2": 910,
+      "3": 767,
+      "4": 956,
+      "5": 378,
+      "6": 791,
+      "7": 646,
+      "8": 1089,
+      "9": 716,
+      "10": 693,
+      "11": 905,
+      "12": 45,
+      "13": 494,
+      "14": 659
+    }
+  },
+  "label_names": {
+    "0": "故事",
+    "1": "文化",
+    "2": "娱乐",
+    "3": "体育",
+    "4": "财经",
+    "5": "房产",
+    "6": "汽车",
+    "7": "教育",
+    "8": "科技",
+    "9": "军事",
+    "10": "旅游",
+    "11": "国际",
+    "12": "股票",
+    "13": "农业",
+    "14": "游戏"
+  },
+  "text_length": {
+    "train": {
+      "mean": 22.2,
+      "median": 23.0,
+      "p95": 32.0,
+      "max": 98
+    },
+    "dev": {
+      "mean": 22.17,
+      "median": 23.0,
+      "p95": 32.0,
+      "max": 145
+    },
+    "test": {
+      "mean": 22.21,
+      "median": 23.0,
+      "p95": 33.0,
+      "max": 129
+    }
+  },
+  "validation_quality_notes": {
+    "val_conflicting_label_sentences": 28,
+    "note": "Official validation labels are kept unchanged for comparability; conflicting-label sentences are a known label-noise limitation."
+  }
+}

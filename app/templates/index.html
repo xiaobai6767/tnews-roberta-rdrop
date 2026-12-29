@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>头条智分类 · TNEWS 中文新闻主题分类</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="grain"></div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">T</span>
+      <span class="brand-text"><b>头条智分类</b><small>TNEWS TOPIC CLASSIFIER</small></span>
+    </div>
+    <div class="top-meta">
+      <span class="pill pill-soft">15 类新闻主题</span>
+      <span class="pill pill-dark">NLP · TNEWS</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> 课程综合大作业 · 中文文本分类</div>
+        <h1>这条新闻，<br><em>属于哪一类？</em></h1>
+        <p class="lead">输入一条中文新闻标题，基于 <b>RoBERTa-wwm-ext</b> 与 <b>R-Drop</b> 的微调模型给出 Top-3 主题及概率，并展示可解释的置信度。</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-card stat-main">
+          <span class="stat-label">TEST MACRO-F1</span>
+          <strong id="metric-f1">{{ "%.4f"|format(metrics.macro_f1) if metrics.macro_f1 is defined else "—" }}</strong>
+          <span class="stat-note">官方有标签验证集 · 10,000 条</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">TEST ACCURACY</span>
+          <strong id="metric-acc">{{ "%.4f"|format(metrics.accuracy) if metrics.accuracy is defined else "—" }}</strong>
+          <span class="stat-note">15 类 · 类别不均衡</span>
+        </div>
+        <div class="stat-card stat-mini">
+          <span class="stat-label">BACKBONE</span>
+          <strong class="small-strong">RoBERTa-wwm-ext</strong>
+          <span class="stat-note">102.3M 参数 · 本地推理</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace">
+      <div class="panel input-panel">
+        <div class="panel-head">
+          <div>
+            <span class="step-no">01</span>
+            <h2>输入新闻标题</h2>
+          </div>
+          <span class="hint">Ctrl + Enter 分类</span>
+        </div>
+        <textarea id="news-input" spellcheck="false" maxlength="200" placeholder="把一条新闻标题粘贴到这里，例如：国产航母海试成功……">国产航母海试成功，舰载机起降训练画面首次公开</textarea>
+        <div class="input-foot">
+          <span class="counter"><span id="char-count">26</span> / 200</span>
+          <div class="actions">
+            <button id="clear-btn" class="btn btn-ghost" type="button">清空</button>
+            <button id="predict-btn" class="btn btn-primary" type="button"><span class="btn-spark">✦</span> 开始分类</button>
+          </div>
+        </div>
+        <div class="examples">
+          <span class="examples-label">试试这些标题</span>
+          <div class="chips" id="example-chips">
+            {% for ex in examples %}
+            <button type="button" class="chip" data-text="{{ ex }}">{{ ex | truncate(18, True, '…') }}</button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      <div class="panel result-panel" id="result-panel">
+        <div class="panel-head">
+          <div>
+            <span class="step-no">02</span>
+            <h2>模型判断</h2>
+          </div>
+          <span class="model-tag"><i></i> 模型已就绪</span>
+        </div>
+        <div class="result-empty" id="result-empty">
+          <div class="empty-orb">T</div>
+          <p>点击“开始分类”，查看主题预测与 Top-3 概率。</p>
+        </div>
+        <div class="result-content" id="result-content" hidden>
+          <div class="prediction-row">
+            <div>
+              <span class="muted-label">预测主题</span>
+              <div class="prediction-label"><span id="pred-label">—</span><span class="label-en" id="pred-desc">—</span></div>
+            </div>
+            <div class="confidence-ring" id="confidence-ring">
+              <div><strong id="pred-confidence">—</strong><small>置信度</small></div>
+            </div>
+          </div>
+          <div class="bar-list" id="bar-list"></div>
+          <div class="result-note" id="result-note">
+            <span class="note-dot"></span>
+            <span id="note-text">概率由 softmax 归一化得到，仅反映模型倾向，不等同于事实正确性保证。</span>
+          </div>
+        </div>
+        <div class="loading" id="loading" hidden>
+          <div class="loader"></div><span>模型推理中…</span>
+        </div>
+        <div class="error-box" id="error-box" hidden></div>
+      </div>
+    </section>
+
+    <section class="lower-grid">
+      <div class="panel insight-panel">
+        <div class="panel-head simple"><h2>怎么读这个结果</h2><span class="hint">READ THE SIGNAL</span></div>
+        <div class="insight-cards">
+          <article><span class="ic">01</span><h3>Top-3 概率</h3><p>展示模型认为最可能的三个主题及其 softmax 概率，便于观察相近主题之间的边界。</p></article>
+          <article><span class="ic">02</span><h3>低置信度提示</h3><p>当最高概率低于 0.35 时，系统提示“建议人工复核”，不把不确定硬说成确定。</p></article>
+          <article><span class="ic">03</span><h3>错误分析入口</h3><p>开发阶段通过混淆矩阵与错误样例检查“财经 vs 股票”“娱乐 vs 文化”等易混类别。</p></article>
+        </div>
+      </div>
+      <div class="panel label-panel">
+        <div class="panel-head simple"><h2>15 个主题标签</h2><span class="hint">TNEWS ONTOLOGY</span></div>
+        <div class="tag-cloud">
+          {% for label in labels %}<span class="topic-tag">{{ label }}</span>{% endfor %}
+        </div>
+        <p class="footnote">数据：CLUE TNEWS（今日头条新闻短文本分类） · 训练集 43,508 条 · 验证集 4,835 条 · 测试集 10,000 条</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>长沙理工大学《人工智能高级》课程综合大作业</span>
+    <span>白书贤 · 徐永志</span>
+    <span>TF-IDF 基线 / BERT / RoBERTa-wwm-ext / R-Drop</span>
+  </footer>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

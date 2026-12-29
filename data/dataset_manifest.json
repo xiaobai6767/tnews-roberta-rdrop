@@ -1,0 +1,28 @@
+{
+  "dataset": "CLUE/clue · tnews",
+  "dataset_index": "https://hf-mirror.com/datasets/clue/clue",
+  "upstream_url": "https://github.com/CLUEbenchmark/CLUE",
+  "hf_revision": "28178267a609dd08bdc703dd6c931dfc2c2f4431",
+  "snapshot_date": "2026-12-29",
+  "note": "Official CLUE TNEWS parquet; official test split has labels masked as -1 and is not used for scoring.",
+  "files": {
+    "train": {
+      "path": "data/raw/tnews_train.parquet",
+      "bytes": 3399930,
+      "sha256": "57ad8b1a5a6a4120a283468f5a828a2702b742139a1878e1edcd7b8b59eec5de",
+      "url": "https://hf-mirror.com/datasets/clue/clue/resolve/main/tnews/train-00000-of-00001.parquet"
+    },
+    "validation": {
+      "path": "data/raw/tnews_validation.parquet",
+      "bytes": 643280,
+      "sha256": "db0068274df1310edd3603003b8a51486dadb58a67e549304e8156f7dcc31aec",
+      "url": "https://hf-mirror.com/datasets/clue/clue/resolve/main/tnews/validation-00000-of-00001.parquet"
+    },
+    "test": {
+      "path": "data/raw/tnews_test.parquet",
+      "bytes": 654633,
+      "sha256": "fe5b615ad25a0dbf4eea2b47f2ed8f8274fde88bccbb4bd7a5170db84d3d0059",
+      "url": "https://hf-mirror.com/datasets/clue/clue/resolve/main/tnews/test-00000-of-00001.parquet"
+    }
+  }
+}

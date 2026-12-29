@@ -1,0 +1,7 @@
+experiment,display_name,n_seeds,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,weighted_f1_mean,top3_accuracy_mean,mean_elapsed_seconds
+tfidf_linear_svc,TF-IDF + LinearSVC,1,0.5377,0.0,0.526382,0.0,0.536991,0.8093,61.7
+bert_base,BERT-base-chinese,1,0.5525,0.0,0.541826,0.0,0.552938,0.8679,315.4
+roberta_base,RoBERTa-wwm-ext,3,0.565,0.003205,0.552409,0.005534,0.564981,0.872433,341.4
+roberta_rdrop,RoBERTa + R-Drop,1,0.565,0.0,0.555334,0.0,0.565455,0.8756,489.6
+roberta_classweight,RoBERTa + 类别加权,1,0.5627,0.0,0.556385,0.0,0.562554,0.8728,300.2
+roberta_rdrop_classweight,RoBERTa + R-Drop + 类别加权,3,0.563633,0.001436,0.558787,0.000685,0.563434,0.8737,488.1

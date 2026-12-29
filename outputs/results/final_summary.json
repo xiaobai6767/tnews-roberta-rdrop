@@ -1,0 +1,11 @@
+{
+  "name": "RoBERTa-wwm-ext + R-Drop + 类别加权",
+  "run_name": "roberta_rdrop_classweight_s2025",
+  "seed": 2025,
+  "accuracy": 0.5647,
+  "macro_f1": 0.559471,
+  "weighted_f1": 0.564425,
+  "top3_accuracy": 0.8738,
+  "best_dev_macro_f1": 0.544249,
+  "threshold_for_demo": 0.35
+}

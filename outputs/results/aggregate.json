@@ -1,0 +1,196 @@
+[
+  {
+    "experiment": "tfidf_linear_svc",
+    "display_name": "TF-IDF + LinearSVC",
+    "n_seeds": 1,
+    "seeds": [
+      42
+    ],
+    "runs": [
+      "tfidf_linear_svc"
+    ],
+    "accuracy_mean": 0.5377,
+    "accuracy_std": 0.0,
+    "macro_f1_mean": 0.526382,
+    "macro_f1_std": 0.0,
+    "weighted_f1_mean": 0.536991,
+    "weighted_f1_std": 0.0,
+    "top3_accuracy_mean": 0.8093,
+    "mean_elapsed_seconds": 61.7,
+    "single_results": [
+      {
+        "run_name": "tfidf_linear_svc",
+        "seed": 42,
+        "accuracy": 0.5377,
+        "macro_f1": 0.526382
+      }
+    ]
+  },
+  {
+    "experiment": "bert_base",
+    "display_name": "BERT-base-chinese",
+    "n_seeds": 1,
+    "seeds": [
+      42
+    ],
+    "runs": [
+      "bert_base_s42"
+    ],
+    "accuracy_mean": 0.5525,
+    "accuracy_std": 0.0,
+    "macro_f1_mean": 0.541826,
+    "macro_f1_std": 0.0,
+    "weighted_f1_mean": 0.552938,
+    "weighted_f1_std": 0.0,
+    "top3_accuracy_mean": 0.8679,
+    "mean_elapsed_seconds": 315.4,
+    "single_results": [
+      {
+        "run_name": "bert_base_s42",
+        "seed": 42,
+        "accuracy": 0.5525,
+        "macro_f1": 0.541826
+      }
+    ]
+  },
+  {
+    "experiment": "roberta_base",
+    "display_name": "RoBERTa-wwm-ext",
+    "n_seeds": 3,
+    "seeds": [
+      2024,
+      2025,
+      42
+    ],
+    "runs": [
+      "roberta_base_s2024",
+      "roberta_base_s2025",
+      "roberta_base_s42"
+    ],
+    "accuracy_mean": 0.565,
+    "accuracy_std": 0.003205,
+    "macro_f1_mean": 0.552409,
+    "macro_f1_std": 0.005534,
+    "weighted_f1_mean": 0.564981,
+    "weighted_f1_std": 0.003226,
+    "top3_accuracy_mean": 0.872433,
+    "mean_elapsed_seconds": 341.4,
+    "single_results": [
+      {
+        "run_name": "roberta_base_s2024",
+        "seed": 2024,
+        "accuracy": 0.5613,
+        "macro_f1": 0.551357
+      },
+      {
+        "run_name": "roberta_base_s2025",
+        "seed": 2025,
+        "accuracy": 0.5668,
+        "macro_f1": 0.547477
+      },
+      {
+        "run_name": "roberta_base_s42",
+        "seed": 42,
+        "accuracy": 0.5669,
+        "macro_f1": 0.558394
+      }
+    ]
+  },
+  {
+    "experiment": "roberta_rdrop",
+    "display_name": "RoBERTa + R-Drop",
+    "n_seeds": 1,
+    "seeds": [
+      42
+    ],
+    "runs": [
+      "roberta_rdrop_s42"
+    ],
+    "accuracy_mean": 0.565,
+    "accuracy_std": 0.0,
+    "macro_f1_mean": 0.555334,
+    "macro_f1_std": 0.0,
+    "weighted_f1_mean": 0.565455,
+    "weighted_f1_std": 0.0,
+    "top3_accuracy_mean": 0.8756,
+    "mean_elapsed_seconds": 489.6,
+    "single_results": [
+      {
+        "run_name": "roberta_rdrop_s42",
+        "seed": 42,
+        "accuracy": 0.565,
+        "macro_f1": 0.555334
+      }
+    ]
+  },
+  {
+    "experiment": "roberta_classweight",
+    "display_name": "RoBERTa + 类别加权",
+    "n_seeds": 1,
+    "seeds": [
+      42
+    ],
+    "runs": [
+      "roberta_classweight_s42"
+    ],
+    "accuracy_mean": 0.5627,
+    "accuracy_std": 0.0,
+    "macro_f1_mean": 0.556385,
+    "macro_f1_std": 0.0,
+    "weighted_f1_mean": 0.562554,
+    "weighted_f1_std": 0.0,
+    "top3_accuracy_mean": 0.8728,
+    "mean_elapsed_seconds": 300.2,
+    "single_results": [
+      {
+        "run_name": "roberta_classweight_s42",
+        "seed": 42,
+        "accuracy": 0.5627,
+        "macro_f1": 0.556385
+      }
+    ]
+  },
+  {
+    "experiment": "roberta_rdrop_classweight",
+    "display_name": "RoBERTa + R-Drop + 类别加权",
+    "n_seeds": 3,
+    "seeds": [
+      2024,
+      2025,
+      42
+    ],
+    "runs": [
+      "roberta_rdrop_classweight_s2024",
+      "roberta_rdrop_classweight_s2025",
+      "roberta_rdrop_classweight_s42"
+    ],
+    "accuracy_mean": 0.563633,
+    "accuracy_std": 0.001436,
+    "macro_f1_mean": 0.558787,
+    "macro_f1_std": 0.000685,
+    "weighted_f1_mean": 0.563434,
+    "weighted_f1_std": 0.001788,
+    "top3_accuracy_mean": 0.8737,
+    "mean_elapsed_seconds": 488.1,
+    "single_results": [
+      {
+        "run_name": "roberta_rdrop_classweight_s2024",
+        "seed": 2024,
+        "accuracy": 0.562,
+        "macro_f1": 0.558102
+      },
+      {
+        "run_name": "roberta_rdrop_classweight_s2025",
+        "seed": 2025,
+        "accuracy": 0.5647,
+        "macro_f1": 0.559471
+      },
+      {
+        "run_name": "roberta_rdrop_classweight_s42",
+        "seed": 42,
+        "accuracy": 0.5642,
+        "macro_f1": 0.558788
+      }
+    ]
+  }
+]

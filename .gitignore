@@ -1,0 +1,14 @@
+.venv/
+.models/
+.cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.env
+*.part
+outputs/checkpoints/
+outputs/final_model/
+report/~$*
+.DS_Store
+Thumbs.db

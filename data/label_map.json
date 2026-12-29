@@ -1,0 +1,92 @@
+{
+  "0": {
+    "code": "100",
+    "desc": "news_story",
+    "zh": "故事",
+    "note": "故事/生活纪实"
+  },
+  "1": {
+    "code": "101",
+    "desc": "news_culture",
+    "zh": "文化",
+    "note": "文化/历史"
+  },
+  "2": {
+    "code": "102",
+    "desc": "news_entertainment",
+    "zh": "娱乐",
+    "note": "娱乐/明星"
+  },
+  "3": {
+    "code": "103",
+    "desc": "news_sports",
+    "zh": "体育",
+    "note": "体育赛事"
+  },
+  "4": {
+    "code": "104",
+    "desc": "news_finance",
+    "zh": "财经",
+    "note": "财经/商业"
+  },
+  "5": {
+    "code": "106",
+    "desc": "news_house",
+    "zh": "房产",
+    "note": "房地产/家居"
+  },
+  "6": {
+    "code": "107",
+    "desc": "news_car",
+    "zh": "汽车",
+    "note": "汽车/出行"
+  },
+  "7": {
+    "code": "108",
+    "desc": "news_edu",
+    "zh": "教育",
+    "note": "教育/校园"
+  },
+  "8": {
+    "code": "109",
+    "desc": "news_tech",
+    "zh": "科技",
+    "note": "科技/数码"
+  },
+  "9": {
+    "code": "110",
+    "desc": "news_military",
+    "zh": "军事",
+    "note": "军事/国防"
+  },
+  "10": {
+    "code": "112",
+    "desc": "news_travel",
+    "zh": "旅游",
+    "note": "旅游/地理"
+  },
+  "11": {
+    "code": "113",
+    "desc": "news_world",
+    "zh": "国际",
+    "note": "国际/时政"
+  },
+  "12": {
+    "code": "114",
+    "desc": "news_stock",
+    "zh": "股票",
+    "note": "股票/证券"
+  },
+  "13": {
+    "code": "115",
+    "desc": "news_agriculture",
+    "zh": "农业",
+    "note": "农业/农村"
+  },
+  "14": {
+    "code": "116",
+    "desc": "news_game",
+    "zh": "游戏",
+    "note": "游戏/电竞"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "title": "基于预训练语言模型与 R-Drop 的中文新闻主题分类系统设计与实现",
+  "short_title": "TNEWS 主题分类",
+  "repo_url": "https://github.com/xiaobai6767/tnews-roberta-rdrop",
+  "teacher": "刘文正",
+  "class_name": "大数据2502",
+  "date": "2026 年 12 月 29 日",
+  "leader": "白书贤",
+  "leader_id": "202508170232",
+  "member": "徐永志",
+  "member_id": "202508170236"
+}
