@@ -1,0 +1,225 @@
+<!doctype html><html lang='zh-CN'><head><meta charset='utf-8'><title>头条智分类 · 答辩速备手册</title><style>
+@page { size: A4; margin: 17mm 16mm 18mm 16mm; }
+html { background: #f8f4ec; }
+body { font-family: "Microsoft YaHei","PingFang SC",sans-serif; font-size: 10.3pt;
+       line-height: 1.72; color: #1f2d2a; max-width: none; margin: 0; padding: 0; }
+h1 { font-size: 24pt; color: #173f3a; margin: 0 0 7pt; letter-spacing: -0.5pt;
+     border-bottom: 2px solid #c39448; padding-bottom: 8pt; }
+h2 { font-size: 15.5pt; color: #173f3a; margin: 19pt 0 7pt; padding: 5pt 0 3pt;
+     border-bottom: 1px solid #d9cdbb; page-break-after: avoid; }
+h3 { font-size: 12pt; color: #2b6a5f; margin: 15pt 0 5pt; page-break-after: avoid; }
+p { margin: 0 0 6pt; text-align: justify; orphans: 3; widows: 3; }
+blockquote { margin: 8pt 0 12pt; padding: 9pt 14pt; border-left: 4px solid #c39448;
+             background: #f1e8d8; border-radius: 3px; color: #3d514d; }
+blockquote p { margin: 0; }
+ul, ol { margin: 4pt 0 8pt 0; padding-left: 21pt; }
+li { margin-bottom: 3pt; }
+strong { color: #173f3a; }
+code { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 9pt;
+       background: #efe8db; padding: 0 3pt; border-radius: 2px; }
+pre { background: #173f3a; color: #f4ead9; padding: 9pt 12pt; border-radius: 5px;
+      font-size: 8.8pt; line-height: 1.5; white-space: pre-wrap; page-break-inside: avoid; }
+pre code { background: transparent; color: inherit; padding: 0; }
+table { border-collapse: collapse; width: 100%; margin: 6pt 0 11pt; font-size: 9pt; line-height: 1.5; }
+th { background: #173f3a !important; color: #fff9ed !important; font-weight: bold; padding: 5pt 6pt; text-align: left; }
+td { padding: 4pt 6pt; border-bottom: 1px solid #ddd4c5; vertical-align: top; }
+tr:nth-child(even) td { background: #f5f0e6; }
+input[type=checkbox] { accent-color: #2b6a5f; }
+h2, h3 { page-break-after: avoid; }
+table, blockquote { page-break-inside: avoid; }
+a { color: #2b6a5f; text-decoration: none; }
+hr { border: 0; border-top: 1px solid #d9cdbb; margin: 16pt 0; }
+</style></head><body><h1 id="头条智分类答辩速备手册">《头条智分类》答辩速备手册</h1>
+<blockquote>
+<p><strong>一句话主线</strong>：数据审查 → 预训练编码器 → 训练目标（R-Drop + 类别加权）→ 可复现评估 → 本地 Flask 演示。<br />
+这是一个 <strong>NLP 文本分类</strong>项目，不是 RAG，也不是让大模型自由写答案。</p>
+</blockquote>
+<h2 id="0-上场前-30-秒看这里">0. 上场前 30 秒看这里</h2>
+<ul>
+<li><strong>项目</strong>：头条智分类（TNEWS 中文新闻主题分类），NLP 方向。</li>
+<li><strong>任务</strong>：输入中文新闻标题，输出 15 类主题的 Top-1 / Top-3 与概率。</li>
+<li><strong>数据</strong>：CLUE TNEWS；官方 train 53,360；清洗后 <strong>train 43,508 / dev 4,835 / test 10,000</strong>。</li>
+<li><strong>关键事实</strong>：官方 <code>test</code> 的 10,000 条标签全是 <strong>-1</strong>，不能用于评分；最终测试集是<strong>官方有标签 validation</strong>。</li>
+<li><strong>模型</strong>：TF-IDF 基线 → BERT-base-chinese → Chinese-RoBERTa-wwm-ext；RoBERTa 上试 R-Drop 与 sqrt 逆频率类别加权。</li>
+<li><strong>主结果（测试集）</strong>：RoBERTa 基线 3 种子 <strong>56.50% / 55.24%</strong>；组合模型 3 种子 <strong>56.36% / 55.88%</strong>（Accuracy / Macro-F1）。</li>
+<li><strong>诚实结论</strong>：组合 Macro-F1 <strong>+0.64pp</strong>、Accuracy <strong>−0.14pp</strong>，只有 3 个 seed、差异小；单因素消融只有 seed=42 一次，未超过同 seed 基线。</li>
+<li><strong>Demo</strong>：输入“国产航母海试成功…” → 军事 93.3%；低置信度例子“三大脑炎症的鉴别与诊断…” → 农业 16.3%，页面提示人工复核。</li>
+<li><strong>不要宣称</strong>：“全面最好”“无错误”“R-Drop 一定有效”。我们做的是可复现、可解释、如实报告局限的原型。</li>
+</ul>
+<h2 id="1-三分钟答辩讲稿可直接背">1. 三分钟答辩讲稿（可直接背）</h2>
+<p>各位老师好，我们组的题目是 <strong>《基于预训练语言模型与 R-Drop 的中文新闻主题分类系统》</strong>，项目叫“头条智分类”。</p>
+<p>我们选的是 NLP 的<strong>中文文本分类</strong>任务：输入一条通常只有 20 字左右的新闻标题，判断它属于 TNEWS 的 15 个主题中的哪一类，并给出 Top-3 概率。</p>
+<p>第一，数据。我们使用 CLUE TNEWS。官方 test 的标签全是 -1，所以没有假装拿它评分，而是把官方的有标签 validation 作为最终测试集；把官方 train 清洗后分层 90/10 得到 train 43,508、dev 4,835。洗掉了 548 个同文不同标签的标题、2,466 行同标签重复、834 行与验证/测试文本重叠的内容。这里特别强调：<strong>去冲突、去重、去测试泄漏</strong>是结果可信度的基础。</p>
+<p>第二，模型。字符 n-gram TF-IDF + LinearSVC 作为基线；再微调 BERT-base-chinese 和 RoBERTa-wwm-ext。我们想在 RoBERTa 上加两个不增加参数的改动：R-Drop 对称 KL 一致性，以及 sqrt 逆频率类别加权。</p>
+<p>第三，结果。TF-IDF 的 Accuracy / Macro-F1 是 53.77 / 52.64；RoBERTa 基线 3 个种子为 56.50 / 55.24；R-Drop + 类别加权的组合为 56.36 / 55.88，Macro-F1 提高 0.64 个百分点，方差更小，但 Accuracy 低 0.14 个百分点。单独用 R-Drop 或类别加权只有 seed=42 一次实验，都没有超过同 seed 基线，所以不能把增益单独归因于 R-Drop。</p>
+<p>第四，错误分析。最大的混淆是科技↔︎财经、国际↔︎军事、旅游↔︎文化；官方验证集本身有 28 个同文冲突标签，部分“高置信度错误”很可能是标签噪声。股票类测试样本只有 45 条，F1 波动大。因此系统展示 Top-3、置信度与低置信度提示，把分类当作“候选”而不是事实裁判。</p>
+<p>最后，系统与复现：Flask 单页可本地运行；我们提供了 Git 仓库、Release 模型、固定种子、配置、JSON 结果和 15 项 pytest 测试。完整过程与局限都写在 36 页报告里。谢谢老师。</p>
+<h2 id="2-五分钟讲解路线">2. 五分钟讲解路线</h2>
+<ol type="1">
+<li><strong>问题定义（30 秒）</strong>：短标题、15 类、类别长尾、标签噪声。</li>
+<li><strong>数据审查（50 秒）</strong>：官方 test label=-1 → validation 当 test；clean 后才划分。数字：53,360 → 48,343 → 43,508 / 4,835 / 10,000。</li>
+<li><strong>模型与改动（60 秒）</strong>：TF-IDF → BERT → RoBERTa；<code>[CLS] → Dropout → Linear(15)</code>；R-Drop 公式；类别权重。</li>
+<li><strong>结果（60 秒）</strong>：3 种子主表；组合 +0.64pp Macro-F1、-0.14pp Accuracy；单因素消融谨慎。</li>
+<li><strong>错误与系统（50 秒）</strong>：混淆矩阵、标签噪声、Top-3、低置信度阈值 0.35、Flask 演示。</li>
+<li><strong>局限与收尾（20 秒）</strong>：3 seeds、短训练预算、单进程演示；下一步更多重复与校准。</li>
+</ol>
+<h2 id="3-原理速懂">3. 原理速懂</h2>
+<table>
+<thead>
+<tr class="header">
+<th>术语</th>
+<th>一句话理解</th>
+<th>我们项目里的具体做法</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Tokenizer</td>
+<td>把文本切成模型认识的 token</td>
+<td>WordPiece；<code>[CLS]+tokens+[SEP]</code>；max_length=64</td>
+</tr>
+<tr class="even">
+<td>预训练 / 微调</td>
+<td>先学通用语言，再在任务上调整</td>
+<td>BERT-base-chinese / RoBERTa-wwm-ext，3 epoch 全参数微调</td>
+</tr>
+<tr class="odd">
+<td>Chinese-RoBERTa-wwm-ext</td>
+<td>对中文“整词”同时遮盖的 RoBERTa</td>
+<td>主模型；比 BERT-base 的测试 Macro-F1 高约 1.06pp</td>
+</tr>
+<tr class="even">
+<td>R-Drop</td>
+<td>同一输入两次 Dropout，要求预测一致</td>
+<td>`L=½(CE1+CE2)+α·½[KL(p1</td>
+</tr>
+<tr class="odd">
+<td>类别加权</td>
+<td>给少数类更大损失权重</td>
+<td><code>w_c=(N/(K·n_c))^0.5</code>；股票权重约 3.08</td>
+</tr>
+<tr class="even">
+<td>Accuracy</td>
+<td>总体预测对的比例</td>
+<td>类别不均衡时会被多数类“撑高”</td>
+</tr>
+<tr class="odd">
+<td>Macro-F1</td>
+<td>每类 F1 的算术平均</td>
+<td>主指标；少数类失败会明显拉低</td>
+</tr>
+<tr class="even">
+<td>Top-3</td>
+<td>概率最高的三个候选</td>
+<td>页面同时显示概率条；人工可直接看第 2、3 候选</td>
+</tr>
+<tr class="odd">
+<td>置信度 / 阈值</td>
+<td>最高 softmax 概率；低于阈值时提醒</td>
+<td>dev 上 0.35 时覆盖 92.8%、覆盖内准确率 57.9%</td>
+</tr>
+<tr class="even">
+<td>数据泄漏</td>
+<td>测试/验证文本出现在训练集中造成虚高</td>
+<td>训练集中 834 行与验证或无标签 test 文本重合，全部删除</td>
+</tr>
+</tbody>
+</table>
+<p><strong>公式只需会写/会讲两个</strong>：</p>
+<ul>
+<li>R-Drop：<code>L = ½(CE1 + CE2) + α · ½[KL(p1||p2) + KL(p2||p1)]</code></li>
+<li>类别权重：<code>w_c = (N / (K · n_c))^β，β = 0.5</code></li>
+</ul>
+<h2 id="4-现场演示脚本建议按此顺序">4. 现场演示脚本（建议按此顺序）</h2>
+<h3 id="演示前提前-3-分钟">演示前（提前 3 分钟）</h3>
+<div class="sourceCode" id="cb1"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cd</span> C<span class="op">:</span>\Users\24043\Documents\deepseek<span class="op">-</span>harness\default<span class="op">-</span>workspace\tnews<span class="op">-</span>roberta<span class="op">-</span>rdrop</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>python scripts\download_final_model<span class="op">.</span><span class="fu">py</span>   <span class="co"># 如 outputs/final_model 已存在会自动跳过</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> app<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>port 7860</span></code></pre></div>
+<p>浏览器打开 <code>http://127.0.0.1:7860</code>。<code>outputs/final_model/</code> 已在本机存在，无需重新训练；若拿到 GitHub 仓库，可下载 Release v1.0.0 的 <code>final_model.zip</code>，或按 README 训练。</p>
+<h3 id="演示-1主路径默认已自动分类">演示 1：主路径（默认已自动分类）</h3>
+<p>输入：<strong>“国产航母海试成功，舰载机起降训练画面首次公开”</strong><br />
+预期：<strong>军事 93.3%</strong>；Top-3 为军事/科技/国际。</p>
+<p>指出三件事：</p>
+<ol type="1">
+<li>输入 → <code>/api/predict</code> → 本地模型 → Top-3 概率条；全流程不调用外部 API。</li>
+<li>顶部数字来自冻结测试集：Macro-F1 0.5595、Accuracy 0.5647。</li>
+<li>页面下方说明“概率只是模型倾向，不等同于事实正确性”。</li>
+</ol>
+<h3 id="演示-2低置信度比-ood-更稳">演示 2：低置信度（比 OOD 更稳）</h3>
+<p>输入：<strong>“三大脑炎症的鉴别与诊断都在这里了！”</strong><br />
+预期：<strong>农业 16.3%</strong>，页面变暖色并提示“建议人工复核”。</p>
+<p>补充一句：这个样本在测试标签里是农业类，模型恰好答对，但置信度只有 16.3%，说明低置信度提示能把“可能不可靠”的输入筛出来；阈值 0.35 是 dev 上定的，覆盖 92.8%，覆盖内准确率 57.9%。</p>
+<h3 id="演示-3可选命令行--测试">演示 3（可选）：命令行 / 测试</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode powershell"><code class="sourceCode powershell"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> scripts\predict_cli<span class="op">.</span><span class="fu">py</span> <span class="op">--</span>text <span class="st">&quot;央行宣布下调存款准备金率0.5个百分点&quot;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="op">.</span>\<span class="op">.</span><span class="fu">venv</span>\Scripts\python<span class="op">.</span><span class="fu">exe</span> <span class="op">-</span>m pytest <span class="op">-</span>q</span></code></pre></div>
+<p>预期：15 passed；第二条会得到财经类。</p>
+<h2 id="5-评委高频问题与参考回答">5. 评委高频问题与参考回答</h2>
+<p><strong>Q1：为什么选 TNEWS，不选更“酷”的生成式任务？</strong><br />
+A：课程大作业首先要求走完 NLP 的完整实验闭环。TNEWS 有公开数据、15 类标签和较明确的评价指标，训练成本可控，适合在有限算力下做多种子、消融与错误分析。生成式摘要或对话的自动评价更难，也更容易掩盖严谨性问题。</p>
+<p><strong>Q2：为什么把官方 validation 当 test？官方 test 呢？</strong><br />
+A：官方 <code>test</code> 的 10,000 条标签全部是 -1，不能计算准确率。我们明确不使用它评分；把有标签的官方 validation 保留为最终 held-out test，再从官方 train 分层划 dev。所有数据说明都在 <code>data/README.md</code> 和报告第 6 章，不能把这两者混为一谈。</p>
+<p><strong>Q3：为什么主指标用 Macro-F1，而不是 Accuracy？</strong><br />
+A：科技类 4,744 条、股票类仅 212 条。模型即使从不预测股票类，Accuracy 也只损失约 0.5 个百分点，但股票类 Recall=0。Macro-F1 对每个类别等权，更能发现少数类失败。Accuracy 我们仍同时报告。</p>
+<p><strong>Q4：混合模型/组合模型就 +0.64pp，凭什么说有效？</strong><br />
+A：我们不声称显著。它是 3 个 seed 的平均差异，且 Accuracy 还 −0.14pp；只能说“在预设 Macro-F1 主指标下是初步正向信号”。单因素消融只有 1 个 seed，不能做因果归因；报告明确写“仍需更多 seed 和更长训练验证”。</p>
+<p><strong>Q5：为什么单独 R-Drop 没有提升，组合却提升了？</strong><br />
+A：可能有三点：3 个 epoch 下 KL 一致性约束会减慢拟合；类别加权改变决策边界，二者联合可能起到相互调节；另外 1 个 seed 与 3 个 seed 的均值本来就有抽样波动。我们把它作为<strong>待验证解释</strong>，不是定论。</p>
+<p><strong>Q6：类别加权让股票 Recall 37.8→66.7%，但 F1 只 42.5→44.1%，为什么？</strong><br />
+A：因为 Precision 同时下降——模型更愿意预测少数类，但误报也增加。Recall 与 F1 不是同一个指标；类别加权是权衡，不是免费午餐。测试集股票只有 45 条，波动也很大。</p>
+<p><strong>Q7：数据清洗会不会洗掉了测试数据、改变可比性？</strong><br />
+A：我们只清洗 train：删 548 个冲突标题、2,466 行重复、834 行与验证/无标签 test 文本重合的训练行；<strong>没有动官方 validation 的标签</strong>，以保持与 CLUE 原始划分可比。验证集里的 28 个同文冲突标签作为已知局限保留。</p>
+<p><strong>Q8：为什么 max_length=64，只有 3 个 epoch？</strong><br />
+A：TNEWS 标题平均 22.2 字、95% 不超过 33 字，64 个 token 足够覆盖 99.9% 以上；3 epoch 是预设的固定预算，目的是让所有模型公平比较、总计算量可控。部分长标题被截断，我们已在局限中说明。</p>
+<p><strong>Q9：0.35 是拍脑袋吗？测试集调的吗？</strong><br />
+A：0.35 是工程默认。我们只在 dev 上统计覆盖率—准确率：0.35 覆盖 92.8%、覆盖内准确率 57.9%（未筛选 55.3%）；0.6 覆盖 58.1%、准确率 69.5%。没有用 test 调阈值，且明确说概率未做严格校准，Top-3 仍需人工看。</p>
+<p><strong>Q10：为什么不用大模型直接问答案/微调？</strong><br />
+A：这是 15 类封闭标签分类，BERT/RoBERTa 编码器在固定数据上训练成本低、指标可控、可复现。大模型 API 不稳定、成本高，也无法给出可重复的对照；如果未来做细粒度解释或开放问答，可在独立任务中比较。</p>
+<p><strong>Q11：大模型用了多少？你们自己做了什么？</strong><br />
+A：按报告第 8 章如实说：DeepSeek 辅助了方案讨论、代码/脚本初稿、调试和文档初稿，整体粗估约 50%–60% 的辅助；实验数值由本地脚本真实运行，未由大模型生成。组员负责选题确认、运行、核对和最终解释。答辩时不要声称完全没用 AI，也不要把自己讲不清的代码说成自己写的。</p>
+<p><strong>Q12：这个项目最有价值/最不足的地方？</strong><br />
+A：最有价值的是完整、可核验的流程——数据审查、防泄漏、预训练模型、消融、错误分析、Web 演示、Release 与测试；最不足是只有 3 个 seed、短训练预算、单因素消融只有单 seed，以及标签噪声和单进程演示。下一步是更多 seeds、更长训练、校准/拒绝学习、跨域测试与批处理部署。</p>
+<p><strong>Q13：为什么股票类 F1 那么低？</strong><br />
+A：训练 212 条、测试 45 条，样本极少；标题中“股票/股市”常与财经类重叠，标注边界也模糊。类别加权提高了 Recall，但 Precision 下降；单条样本变化就能让 F1 跳动约 0.02，因此不能过度解读。</p>
+<p><strong>Q14：为什么 15 项测试就能保证代码正确？</strong><br />
+A：不能“保证”，但测试覆盖了损失/权重、指标、数据划分、Flask API 与最终模型推理，能防止关键回归；此外我们保留了训练日志、逐条预测和随机种子，报告中的数字可由结果 JSON 复核。</p>
+<p><strong>Q15：代码在哪里、模型怎么下？</strong><br />
+A：公开仓库 <code>https://github.com/xiaobai6767/tnews-roberta-rdrop</code>；最终模型在同仓库 Release <code>v1.0.0</code> 的 <code>final_model.zip</code>，解压到 <code>outputs/final_model/</code> 即可运行 <code>python app.py --port 7860</code>；也可按 README 第 4 节重新训练。</p>
+<h2 id="6-易错细节与保命回答">6. 易错细节与保命回答</h2>
+<ul>
+<li>别把官方 test 的 10,000 条说成“测试集准确率”；要说 <strong>官方有标签 validation 当 held-out test</strong>。</li>
+<li>别把 <strong>56.36% Accuracy / 55.88% Macro-F1</strong> 说成“全面超过基线”；基线的 Accuracy 是 <strong>56.50%</strong>，我们 Macro-F1 更高，Accuracy 略低。</li>
+<li>别说“3 个种子证明 R-Drop 有效”；单独 R-Drop 只有 seed=42，且低于同 seed 基线；组合的 3 seed 只是初步证据。</li>
+<li>别把 0.35 说成“概率校准后的最优阈值”；它是 dev 覆盖参考，不是严格校准。</li>
+<li>别把官方的 validation 标签叫“干净测试集”；它有 28 个同文冲突句，是已知局限。</li>
+<li>别说“所有代码都是组员独立完成”；按第 8 章如实说明 AI 辅助，同时准备好讲清你自己能解释、能复现的部分。</li>
+</ul>
+<h2 id="7-术语读音--英文防止卡壳">7. 术语读音 / 英文（防止卡壳）</h2>
+<ul>
+<li><strong>NLP</strong>：Natural Language Processing，自然语言处理。</li>
+<li><strong>TNEWS</strong>：今日头条新闻标题分类（CLUE benchmark 子任务）。</li>
+<li><strong>BERT / RoBERTa</strong>：预训练语言模型；RoBERTa-wwm-ext 中 wwm=Whole Word Masking（全词掩码）。</li>
+<li><strong>R-Drop</strong>：Regularized Dropout，一致性正则。</li>
+<li><strong>KL</strong>：Kullback–Leibler divergence，KL 散度。</li>
+<li><strong>Macro-F1</strong>：宏平均 F1，各类别等权。</li>
+<li><strong>held-out test</strong>：只用于最终评估、不参与调参的留出测试集。</li>
+</ul>
+<h2 id="8-答辩前自测清单">8. 答辩前自测清单</h2>
+<ul class="task-list">
+<li><input type="checkbox" disabled="" />
+能用 30 秒讲清：为什么把官方 validation 当 test？</li>
+<li><input type="checkbox" disabled="" />
+能解释：53,360 → 48,343 → 43,508/4,835/10,000 这些数字。</li>
+<li><input type="checkbox" disabled="" />
+能写/讲 R-Drop 公式与类别加权公式。</li>
+<li><input type="checkbox" disabled="" />
+能解释 Macro-F1 为什么比 Accuracy 更适合本项目。</li>
+<li><input type="checkbox" disabled="" />
+能承认并解释：组合只有 +0.64pp Macro-F1、−0.14pp Accuracy，单因素消融只有 1 个 seed。</li>
+<li><input type="checkbox" disabled="" />
+能选中“国产航母…”与“三大脑炎症…”两个演示输入并解释结果。</li>
+<li><input type="checkbox" disabled="" />
+能说出至少两个错误类型与一个标签噪声例子。</li>
+<li><input type="checkbox" disabled="" />
+能打开 GitHub 仓库、Release 与 README，知道如何 1 分钟启动演示。</li>
+</ul>
+</body></html>
