@@ -47,6 +47,7 @@ def main():
 > **公开仓库**：{repo}  
 > **实验报告**：[PDF]({report_pdf}) · [Word]({report_docx})
 > **答辩材料**：[演示 PPT](report/答辩演示.pptx) · [演示 PDF](report/答辩演示.pdf) · [答辩速备手册](report/答辩速备手册.pdf)
+> **第一次运行**：[运行教程（从 GitHub 到本地演示）](运行教程.md)
 
 一个完整、可复现的中文新闻短文本主题分类项目：在 CLUE TNEWS 的 15 个主题上，比较 TF-IDF 基线、BERT-base-chinese、Chinese-RoBERTa-wwm-ext，并研究 R-Drop 一致性正则与 sqrt 逆频率类别加权的组合效果。项目包含真实训练日志、3 种子对比、混淆矩阵与错误分析，以及一个本地 Flask 演示界面。
 
