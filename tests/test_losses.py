@@ -14,9 +14,11 @@ def test_class_weights_more_for_rare_class():
 
 
 def test_symmetric_kl_zero_for_equal_logits():
-    logits = torch.randn(4, 5)
+    logits = torch.tensor([[2.0, 0.0, -1.0], [0.0, 1.0, 0.0]])
+    other = torch.tensor([[0.0, 2.0, -1.0], [1.0, 0.0, 0.0]])
     assert abs(float(symmetric_kl(logits, logits))) < 1e-7
-    assert float(symmetric_kl(logits, logits + 1.0)) > 0
+    # A constant shift would leave softmax unchanged; use a real permutation.
+    assert float(symmetric_kl(logits, other)) > 0
 
 
 def test_rdrop_loss_reduces_to_ce_when_alpha_zero():
