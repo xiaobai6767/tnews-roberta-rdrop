@@ -4,7 +4,6 @@
 > **组长**：白书贤（202508170232）　**组员**：徐永志（202508170236）  
 > **公开仓库**：https://github.com/xiaobai6767/tnews-roberta-rdrop  
 > **实验报告**：[PDF](report/基于预训练语言模型与R-Drop的中文新闻主题分类系统设计与实现.pdf) · [Word](report/基于预训练语言模型与R-Drop的中文新闻主题分类系统设计与实现.docx)
-> **答辩材料**：[演示 PPT](report/答辩演示.pptx) · [演示 PDF](report/答辩演示.pdf) · [答辩速备手册](report/答辩速备手册.pdf)
 > **第一次运行**：[运行教程（从 GitHub 到本地演示）](运行教程.md)
 
 一个完整、可复现的中文新闻短文本主题分类项目：在 CLUE TNEWS 的 15 个主题上，比较 TF-IDF 基线、BERT-base-chinese、Chinese-RoBERTa-wwm-ext，并研究 R-Drop 一致性正则与 sqrt 逆频率类别加权的组合效果。项目包含真实训练日志、3 种子对比、混淆矩阵与错误分析，以及一个本地 Flask 演示界面。
@@ -63,7 +62,7 @@ python -m venv .venv
 python -m pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r requirements.txt
 
-# 仅做测试或重新生成报告/截图时：
+# 仅做测试或截图时：
 python -m pip install -r requirements-dev.txt
 ```
 
@@ -132,15 +131,10 @@ python scripts/predict_cli.py --text "国产航母海试成功，舰载机起降
 
 ![Web 演示界面](docs/screenshots/app_main.png)
 
-### 4.5 重新生成报告和图表（可选）
-
-报告由课程模板自动生成，需要 Word（Windows）与 `python-docx`、`pypdf`：
+### 4.5 重新生成图表（可选）
 
 ```powershell
-python scripts/build_report.py
-.\scripts\export_report.ps1
-python scripts/set_total_pages.py report\基于预训练语言模型与R-Drop的中文新闻主题分类系统设计与实现.docx report\基于预训练语言模型与R-Drop的中文新闻主题分类系统设计与实现.pdf
-.\scripts\export_report.ps1
+python scripts\make_figures.py
 ```
 
 ## 5. 项目目录结构
@@ -149,7 +143,7 @@ python scripts/set_total_pages.py report\基于预训练语言模型与R-Drop的
 tnews-roberta-rdrop/
 ├─ README.md                 本文件
 ├─ requirements.txt          运行依赖
-├─ requirements-dev.txt      测试/报告/截图额外依赖
+├─ requirements-dev.txt      测试/截图额外依赖
 ├─ app.py                    Flask 演示入口
 ├─ configs/experiments.json  训练配置（模型、R-Drop α、类别权重 β）
 ├─ src/
@@ -170,10 +164,8 @@ tnews-roberta-rdrop/
 │  ├─ make_figures.py        架构图、R-Drop 图、结果图、混淆矩阵
 │  ├─ confidence_analysis.py 开发集阈值/先验校正分析
 │  ├─ predict_cli.py         命令行推理
-│  ├─ build_report.py        按课程模板生成 Word 报告
-│  ├─ build_readme.py        由结果 JSON 生成本 README
-│  ├─ export_report.ps1      Word 更新目录/域并导出 PDF
-│  ├─ set_total_pages.py     填入页脚“共 X 页”
+│  ├─ export_report.ps1      Word 更新目录/域并导出 PDF（已有报告）
+│  ├─ set_total_pages.py     填入页脚“共 X 页”（已有报告）
 │  └─ capture_screenshots.py Playwright 截图
 ├─ data/
 │  ├─ raw/                   TNEWS 官方 parquet 快照
@@ -183,7 +175,7 @@ tnews-roberta-rdrop/
 ├─ docs/
 │  ├─ figures/               报告/README 使用图
 │  └─ screenshots/           Web 界面截图
-├─ report/                   课程模板、报告 Word/PDF、答辩 PPT/PDF、速备手册、报告源与 metadata
+├─ report/                   最终实验报告 Word/PDF
 ├─ outputs/
 │  ├─ results/               每次运行 JSON、逐条预测、概率矩阵、汇总
 │  ├─ logs/                  训练与导出日志
@@ -213,9 +205,9 @@ tnews-roberta-rdrop/
 
 ## 8. 使用大模型的情况
 
-本项目在选题方案、代码与文档初稿、调试排错中使用了 **DeepSeek（DeepSeek Harness，deepseek-flash）** 作为辅助工具；训练与测试在本机真实运行，所有数值来自日志/JSON，不使用模型编造。详细使用环节、提示词、估算占比与解决措施见**报告第 8 章**（也见 [`report/report_source.md`](report/report_source.md) 的“大模型使用情况说明”）。
+本项目在选题方案、代码与文档初稿、调试排错中使用了 **DeepSeek（DeepSeek Harness，deepseek-flash）** 作为辅助工具；训练与测试在本机真实运行，所有数值来自日志/JSON，不使用模型编造。详细使用环节、提示词、估算占比与解决措施见**报告第 8 章“大模型使用情况说明”**。
 
-**说明**：AI 辅助初稿不替代组员的理解与验证。答辩前请能独立解释数据划分、R-Drop、类别加权、Macro-F1 与每个表格数字。
+**说明**：AI 辅助初稿不替代组员的理解与验证。提交前请能独立解释数据划分、R-Drop、类别加权、Macro-F1 与每个表格数字。
 
 ## 9. 已知局限
 
@@ -229,7 +221,7 @@ tnews-roberta-rdrop/
 
 | 成员 | 主要工作 |
 |---|---|
-| 白书贤（组长，202508170232） | 总体方案、数据清洗与划分、BERT/RoBERTa 训练、R-Drop 与类别加权实验、结果分析、报告统稿与答辩 |
+| 白书贤（组长，202508170232） | 总体方案、数据清洗与划分、BERT/RoBERTa 训练、R-Drop 与类别加权实验、结果分析、报告统稿与提交 |
 | 徐永志（202508170236） | EDA 与可视化、TF-IDF 基线、Flask 演示系统、自动化测试、复现文档与附录整理 |
 | 共同 | 实验设置讨论、结果交叉复核、演示联调、报告审阅与最终提交检查 |
 
